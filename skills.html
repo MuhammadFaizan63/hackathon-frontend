@@ -1,0 +1,30 @@
+<div class="container" style="text-align: center; padding-top: 80px;">
+    <p class="overline-teal">STEP 02</p>
+    <h1>What are your expertise?</h1>
+    <div id="skills-container" style="margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <!-- Skills will be injected here -->
+    </div>
+    <button class="btn-primary" style="margin-top: 40px;" onclick="finishOnboarding()">Go to Dashboard</button>
+</div>
+
+<script>
+    const skills = ["JavaScript", "Node.js", "React", "UI Design", "Python", "Data Science", "Marketing", "DevOps"];
+    const selectedSkills = new Set();
+
+    const container = document.getElementById('skills-container');
+    skills.forEach(skill => {
+        const span = document.createElement('span');
+        span.innerText = skill;
+        span.className = 'skill-tag'; // Add styling in CSS for .skill-tag
+        span.onclick = () => {
+            span.classList.toggle('active');
+            selectedSkills.has(skill) ? selectedSkills.delete(skill) : selectedSkills.add(skill);
+        };
+        container.appendChild(span);
+    });
+
+    async function finishOnboarding() {
+        // Backend API call to update user profile with roles and skills
+        // window.location.href = 'dashboard.html';
+    }
+</script>
